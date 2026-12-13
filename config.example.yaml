@@ -1,0 +1,22 @@
+# Optional. Copy to config.yaml (gitignored) for local preferences.
+# Prefer `.env` (from `.env.example`) for driver/host/username/password.
+#
+# Precedence: process env → `.env` → this file → defaults
+#   LAN_MONITOR_DRIVER           -> driver
+#   LAN_MONITOR_ROUTER_HOST      -> router.host
+#   LAN_MONITOR_ROUTER_USERNAME  -> router.username
+#   LAN_MONITOR_ROUTER_PASSWORD  -> router.password
+# Keep the router password in `.env`, not here.
+driver: local_scan    # mock | local_scan | zte_f670 | zyxel | nokia
+poll_interval_seconds: 5
+router:
+  host: 192.168.1.1
+  username: admin
+local_scan:
+  subnet_hint: auto
+  enable_mdns: true
+  enable_sweep: true
+wan_probe:
+  enabled: true
+  target: 1.1.1.1
+  interval_seconds: 10
